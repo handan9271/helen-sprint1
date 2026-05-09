@@ -7,402 +7,133 @@
 <style>
   @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Noto+Sans+SC:wght@300;400;500;700;900&display=swap');
   *{margin:0;padding:0;box-sizing:border-box;}
-  :root{
-    --teal:#0A5A45;--teal-dk:#063d2e;--teal-lt:#e4f3ee;
-    --gold:#C9963A;--gold-pale:#fff8e0;
-    --ink:#1a1714;--ink2:#42403c;--ink3:#8a837a;
-    --paper:#faf8f4;--warm:#f5f3ef;
-    --red:#b83228;--red-bg:#fff2f0;
-    --blue:#1A3A6B;--blue-lt:#e7efff;
-    --purple:#4B3FA0;--purple-lt:#f3f1fd;
-    --green:#2e7d32;--green-lt:#e8f5e9;
-    --orange:#D4760A;--orange-lt:#fff5e6;
-    --rule:rgba(60,55,45,.1);
-    --shadow:0 2px 12px rgba(0,0,0,.06);
-    --r:12px;
-  }
+  :root{--teal:#0A5A45;--teal-dk:#063d2e;--teal-lt:#e4f3ee;--gold:#C9963A;--gold-pale:#fff8e0;--ink:#1a1714;--ink2:#42403c;--ink3:#8a837a;--paper:#faf8f4;--warm:#f5f3ef;--red:#b83228;--red-bg:#fff2f0;--blue:#1A3A6B;--green:#2e7d32;--green-lt:#e8f5e9;--purple:#4B3FA0;--purple-lt:#f3f1fd;--rule:rgba(60,55,45,.1);--shadow:0 2px 12px rgba(0,0,0,.06);--r:12px;}
   body{font-family:'DM Sans','Noto Sans SC',sans-serif;background:var(--warm);color:var(--ink);min-height:100vh;}
-  .nav{background:var(--teal-dk);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}
-  .nav-logo{font-size:15px;font-weight:700;color:#fff;}.nav-logo span{color:var(--gold);}
-  .nav-right{display:flex;align-items:center;gap:10px;}
-  .nav-sprint{font-size:12px;color:#fff;font-weight:600;}
-  .nav-target{font-size:10px;color:rgba(255,255,255,.5);}
-  .nav-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;}
+  .nav{background:var(--teal-dk);padding:14px 24px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;}.nav-logo{font-size:15px;font-weight:700;color:#fff;}.nav-logo span{color:var(--gold);}.nav-right{display:flex;align-items:center;gap:10px;}.nav-sprint{font-size:12px;color:#fff;font-weight:600;}.nav-target{font-size:10px;color:rgba(255,255,255,.5);}.nav-avatar{width:32px;height:32px;border-radius:50%;background:var(--gold);display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;color:#fff;}
   .page{max-width:820px;margin:0 auto;padding:24px 20px 80px;}
-  .sprint-hd{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px;}
-  .sprint-tag{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.15em;margin-bottom:2px;}
-  .sprint-title{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:2px;}
-  .sprint-sub{font-size:12px;color:var(--ink3);margin-bottom:10px;}
-  .prog-row{display:flex;align-items:center;gap:10px;}
-  .prog-bar{flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden;}
-  .prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--teal-dk));}
-  .prog-text{font-size:11px;font-weight:700;color:var(--teal);}
-
-  /* Score card */
-  .score-card{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px;}
-  .sc-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;}
-  .sc-grid{display:flex;gap:8px;margin-bottom:10px;}
-  .sc-item{flex:1;background:var(--paper);border-radius:8px;padding:10px;text-align:center;}
-  .sc-dim{font-size:10px;color:var(--ink3);}
-  .sc-num{font-family:'DM Sans';font-size:22px;font-weight:800;color:var(--teal);}
-  .sc-overall{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--teal-lt);border-radius:8px;}
-  .sc-overall-label{font-size:12px;font-weight:600;color:var(--teal);}
-  .sc-overall-num{font-family:'DM Sans';font-size:28px;font-weight:800;color:var(--teal);}
-
-  .day{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;}
-  .day-hd{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;}
-  .day-hd:hover{background:rgba(0,0,0,.01);}
-  .day-left{display:flex;align-items:center;gap:10px;}
-  .day-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:#ddd;}
-  .day-date{font-size:14px;font-weight:700;}.day-date small{font-weight:400;color:var(--ink3);margin-left:4px;}
-  .day-right{display:flex;align-items:center;gap:8px;}
-  .day-count{font-size:11px;color:var(--ink3);}
-  .badge{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;}
-  .badge-rest{background:var(--gold-pale);color:var(--gold);}
-  .day-arrow{font-size:13px;color:var(--ink3);transition:transform .2s;}
-  .day.collapsed .day-arrow{transform:rotate(-90deg);}
-  .day.collapsed .day-body{display:none;}
-  .day-body{padding:0 18px 16px;}
-  .slabel{font-size:10px;font-weight:700;letter-spacing:.1em;padding:10px 0 6px;border-top:1px solid var(--rule);margin-top:4px;}
-  .slabel:first-child{border-top:none;margin-top:0;}
-  .slabel.si{color:var(--purple);}.slabel.so{color:var(--teal);}
-  .task{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.03);}
-  .task:last-child{border-bottom:none;}
-  .task-ck{flex-shrink:0;margin-top:2px;}
-  .task-ck input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer;}
-  .task-body{flex:1;min-width:0;}
-  .tt{font-size:9px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:3px;}
-  .tt-w{background:var(--purple-lt);color:var(--purple);}
-  .tt-s{background:var(--teal-lt);color:var(--teal);}
-  .tt-wr{background:var(--blue-lt);color:var(--blue);}
-  .tt-a{background:#fce4ec;color:#c62828;}
-  .tt-r{background:var(--gold-pale);color:var(--gold);}
-  .tt-lr{background:var(--orange-lt);color:var(--orange);}
-  .task-title{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;}
-  .task-detail{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:2px;}
-  .task-time{font-size:10px;color:var(--ink3);margin-top:1px;}
-  .tk{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:var(--red-bg);color:var(--red);margin-left:4px;}
-  .task-act{flex-shrink:0;align-self:center;}
-  .btn{font-family:inherit;font-size:11px;font-weight:700;padding:6px 14px;border-radius:6px;border:none;cursor:pointer;}
-  .btn-go{background:var(--teal);color:#fff;}.btn-go:hover{background:var(--teal-dk);}
-  .hw{background:var(--paper);border-radius:8px;padding:14px 16px;margin-top:8px;display:none;}
-  .hw-topic{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px;}
-  .hw-q{font-size:12px;color:var(--ink2);line-height:1.8;margin-bottom:4px;}
-  .diag-orig{background:#fff;border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;margin:8px 0;position:relative;}
-  .diag-orig::before{content:'你的诊断原文';position:absolute;top:-8px;left:12px;font-size:9px;font-weight:700;color:var(--ink3);background:var(--paper);padding:0 6px;}
-  .diag-orig-text{font-size:12px;color:var(--ink2);line-height:1.8;font-style:italic;}
-  .hw-input{width:100%;border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;font-family:inherit;font-size:13px;color:var(--ink);resize:vertical;min-height:70px;}
-  .hw-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,90,69,.1);}
-  .hw-input.essay{min-height:200px;}
-  .hw-label{font-size:11px;color:var(--ink3);margin:8px 0 4px;}
-  .hw-note{font-size:10px;padding:8px 12px;border-radius:6px;margin-top:8px;line-height:1.8;}
-  .hw-note.req{background:var(--red-bg);color:var(--ink2);border-left:3px solid var(--red);}
-  .hw-note.guide{background:var(--teal-lt);color:var(--ink2);border-left:3px solid var(--teal);}
-  .hw-submit{display:flex;justify-content:flex-end;margin-top:10px;gap:10px;align-items:center;}
-  .hw-wc{font-size:11px;color:var(--ink3);}
-  .btn-submit{background:var(--teal);color:#fff;padding:8px 18px;font-size:12px;font-family:inherit;border:none;border-radius:6px;cursor:pointer;font-weight:700;}
-  .ag{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px;}
-  .ac{border:1.5px solid var(--rule);border-radius:6px;padding:8px 10px;}
-  .ac-label{font-size:10px;font-weight:700;color:var(--ink3);margin-bottom:4px;}
-  .ac textarea{width:100%;border:none;font-family:inherit;font-size:12px;color:var(--ink);resize:vertical;min-height:40px;outline:none;}
-  .week-summary{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-top:16px;}
-  .ws-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;}
-  .ws-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
-  .ws-card{background:var(--paper);border-radius:8px;padding:10px;text-align:center;}
-  .ws-num{font-family:'DM Sans';font-size:22px;font-weight:800;color:var(--teal);}
-  .ws-label{font-size:9px;color:var(--ink3);margin-top:2px;}
-  @media(max-width:640px){.page{padding:16px 12px 60px;}.ws-grid,.ag,.sc-grid{grid-template-columns:1fr 1fr;}}
+  .score-card{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px;}.sc-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;}.sc-grid{display:flex;gap:8px;margin-bottom:10px;}.sc-item{flex:1;background:var(--paper);border-radius:8px;padding:10px;text-align:center;}.sc-dim{font-size:10px;color:var(--ink3);}.sc-num{font-family:'DM Sans';font-size:22px;font-weight:800;color:var(--teal);}.sc-num.weak{color:var(--red);}.sc-overall{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;background:var(--teal-lt);border-radius:8px;}.sc-overall-label{font-size:12px;font-weight:600;color:var(--teal);}.sc-overall-num{font-family:'DM Sans';font-size:28px;font-weight:800;color:var(--teal);}
+  .err-pattern{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px;}.err-title{font-size:13px;font-weight:700;color:var(--red);margin-bottom:10px;}.err-row{display:flex;gap:12px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:12px;align-items:flex-start;}.err-row:last-child{border-bottom:none;}.err-type{font-size:9px;font-weight:700;padding:2px 6px;border-radius:3px;background:var(--red-bg);color:var(--red);white-space:nowrap;margin-top:2px;}.err-content{flex:1;line-height:1.7;}.err-old{color:var(--red);text-decoration:line-through;}.err-new{color:var(--green);font-weight:600;}
+  .sprint-hd{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-bottom:16px;}.sprint-tag{font-size:10px;font-weight:700;color:var(--teal);letter-spacing:.15em;margin-bottom:2px;}.sprint-title{font-size:18px;font-weight:800;color:var(--ink);margin-bottom:2px;}.sprint-sub{font-size:12px;color:var(--ink3);margin-bottom:10px;}.prog-row{display:flex;align-items:center;gap:10px;}.prog-bar{flex:1;height:7px;background:#eee;border-radius:4px;overflow:hidden;}.prog-fill{height:100%;border-radius:4px;background:linear-gradient(90deg,var(--teal),var(--teal-dk));}.prog-text{font-size:11px;font-weight:700;color:var(--teal);}
+  .day{background:#fff;border-radius:var(--r);box-shadow:var(--shadow);margin-bottom:14px;overflow:hidden;}.day-hd{padding:14px 18px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;user-select:none;}.day-hd:hover{background:rgba(0,0,0,.01);}.day-left{display:flex;align-items:center;gap:10px;}.day-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;background:#ddd;}.day-date{font-size:14px;font-weight:700;}.day-date small{font-weight:400;color:var(--ink3);margin-left:4px;}.day-right{display:flex;align-items:center;gap:8px;}.day-count{font-size:11px;color:var(--ink3);}.badge-rest{font-size:10px;font-weight:700;padding:3px 8px;border-radius:5px;background:var(--gold-pale);color:var(--gold);}.day-arrow{font-size:13px;color:var(--ink3);transition:transform .2s;}.day.collapsed .day-arrow{transform:rotate(-90deg);}.day.collapsed .day-body{display:none;}.day-body{padding:0 18px 16px;}
+  .slabel{font-size:10px;font-weight:700;letter-spacing:.1em;padding:10px 0 6px;border-top:1px solid var(--rule);margin-top:4px;}.slabel:first-child{border-top:none;margin-top:0;}.slabel.si{color:var(--purple);}.slabel.so{color:var(--teal);}
+  .task{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid rgba(0,0,0,.03);}.task:last-child{border-bottom:none;}.task-ck{flex-shrink:0;margin-top:2px;}.task-ck input{width:17px;height:17px;accent-color:var(--teal);cursor:pointer;}.task-body{flex:1;min-width:0;}.tt{font-size:9px;font-weight:700;letter-spacing:.06em;padding:2px 6px;border-radius:3px;display:inline-block;margin-bottom:3px;}.tt-w{background:var(--purple-lt);color:var(--purple);}.tt-s{background:var(--teal-lt);color:var(--teal);}.tt-a{background:#fce4ec;color:#c62828;}.tt-r{background:var(--gold-pale);color:var(--gold);}.tt-lr{background:rgba(212,118,10,.1);color:#D4760A;}.task-title{font-size:13px;font-weight:600;color:var(--ink);line-height:1.5;}.task-detail{font-size:11px;color:var(--ink3);line-height:1.6;margin-top:2px;}.task-time{font-size:10px;color:var(--ink3);margin-top:1px;}.tk{display:inline-block;font-size:9px;font-weight:700;padding:1px 5px;border-radius:3px;background:var(--red-bg);color:var(--red);margin-left:4px;}
+  .task-act{flex-shrink:0;align-self:center;}.btn-go{font-family:inherit;font-size:11px;font-weight:700;padding:6px 14px;border-radius:6px;border:none;cursor:pointer;background:var(--teal);color:#fff;}.btn-go:hover{background:var(--teal-dk);}
+  .hw{background:var(--paper);border-radius:8px;padding:14px 16px;margin-top:8px;display:none;}.hw-topic{font-size:12px;font-weight:700;color:var(--ink);margin-bottom:8px;}.hw-q{font-size:12px;color:var(--ink2);line-height:1.8;margin-bottom:4px;}.diag-orig{background:#fff;border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;margin:8px 0;position:relative;}.diag-orig::before{content:'你的诊断原文';position:absolute;top:-8px;left:12px;font-size:9px;font-weight:700;color:var(--ink3);background:var(--paper);padding:0 6px;}.diag-orig-text{font-size:12px;color:var(--ink2);line-height:1.8;font-style:italic;}.hw-input{width:100%;border:1.5px solid var(--rule);border-radius:8px;padding:10px 14px;font-family:inherit;font-size:13px;color:var(--ink);resize:vertical;min-height:70px;}.hw-input:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(10,90,69,.1);}.hw-input.essay{min-height:140px;}.hw-label{font-size:11px;color:var(--ink3);margin:8px 0 4px;}.hw-note{font-size:10px;padding:8px 12px;border-radius:6px;margin-top:8px;line-height:1.8;}.hw-note.req{background:var(--red-bg);color:var(--ink2);border-left:3px solid var(--red);}.hw-note.guide{background:var(--teal-lt);color:var(--ink2);border-left:3px solid var(--teal);}.hw-submit{display:flex;justify-content:flex-end;margin-top:10px;}.btn-submit{background:var(--teal);color:#fff;padding:8px 18px;font-size:12px;font-family:inherit;border:none;border-radius:6px;cursor:pointer;font-weight:700;}
+  .week-summary{background:#fff;border-radius:var(--r);padding:18px 22px;box-shadow:var(--shadow);margin-top:16px;}.ws-title{font-size:13px;font-weight:700;color:var(--ink);margin-bottom:10px;}.ws-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}.ws-card{background:var(--paper);border-radius:8px;padding:10px;text-align:center;}.ws-num{font-family:'DM Sans';font-size:22px;font-weight:800;color:var(--teal);}.ws-label{font-size:9px;color:var(--ink3);margin-top:2px;}
+  @media(max-width:640px){.page{padding:16px 12px 60px;}.ws-grid,.sc-grid{grid-template-columns:1fr 1fr;}}
 </style>
 </head>
 <body>
-
-<div class="nav">
-  <div class="nav-logo">Nick International<span> Education</span></div>
-  <div class="nav-right">
-    <div><div class="nav-sprint">Sprint 1 · 精准提升</div><div class="nav-target">Helen · 7.5 → 8.0+</div></div>
-    <div class="nav-avatar">H</div>
-  </div>
-</div>
-
+<div class="nav"><div class="nav-logo">Nick International<span> Education</span></div><div class="nav-right"><div><div class="nav-sprint">Sprint 1 · GRA 精准修复</div><div class="nav-target">Helen · 7.0 → 8.0</div></div><div class="nav-avatar">H</div></div></div>
 <div class="page">
+  <div class="score-card"><div class="sc-title">你的诊断评分 · Language + City（8题完整评估）</div><div class="sc-grid"><div class="sc-item"><div class="sc-dim">FC 流利度</div><div class="sc-num">8</div></div><div class="sc-item"><div class="sc-dim">LR 词汇</div><div class="sc-num">7</div></div><div class="sc-item"><div class="sc-dim">GRA 语法</div><div class="sc-num weak">6</div></div><div class="sc-item"><div class="sc-dim">Pron 发音</div><div class="sc-num">7</div></div></div><div class="sc-overall"><div class="sc-overall-label">Overall</div><div class="sc-overall-num">7.0</div></div></div>
 
-  <!-- Diagnostic Score -->
-  <div class="score-card">
-    <div class="sc-title">你的诊断评分 · Language 话题</div>
-    <div class="sc-grid">
-      <div class="sc-item"><div class="sc-dim">FC 流利度</div><div class="sc-num">8</div></div>
-      <div class="sc-item"><div class="sc-dim">LR 词汇</div><div class="sc-num">8</div></div>
-      <div class="sc-item"><div class="sc-dim">GRA 语法</div><div class="sc-num">7</div></div>
-      <div class="sc-item"><div class="sc-dim">Pron 发音</div><div class="sc-num">7</div></div>
-    </div>
-    <div class="sc-overall">
-      <div class="sc-overall-label">Overall</div>
-      <div class="sc-overall-num">7.5</div>
-    </div>
+  <div class="err-pattern"><div class="err-title">GRA=6 的 5 类错误（全部来自你的原文）</div>
+    <div class="err-row"><div class="err-type">介词</div><div class="err-content"><span class="err-old">In one hand</span> → <span class="err-new">On the one hand</span> · <span class="err-old">In a summary</span> → <span class="err-new">In summary</span> · <span class="err-old">immerse within</span> → <span class="err-new">immerse in</span></div></div>
+    <div class="err-row"><div class="err-type">动词混淆</div><div class="err-content"><span class="err-old">Chengdu doesn't <b>like</b> any other cities</span> → <span class="err-new">isn't like</span>（like 当动词 vs 介词，意思完全不同）</div></div>
+    <div class="err-row"><div class="err-type">缺介词</div><div class="err-content"><span class="err-old">a city that you would like to stay</span> → <span class="err-new">stay <b>in</b></span> · <span class="err-old">written by other language</span> → <span class="err-new">in another language</span></div></div>
+    <div class="err-row"><div class="err-type">结构混乱</div><div class="err-content"><span class="err-old">which many citizens can ride on the road as they are in their spare time</span> → 一个 which 从句塞了三件事，需要拆成短句</div></div>
+    <div class="err-row"><div class="err-type">主谓/时态</div><div class="err-content"><span class="err-old">which create images</span> → <span class="err-new">creates</span> · <span class="err-old">it was changed so much</span> → <span class="err-new">it has changed</span>（现在完成时，不是被动）</div></div>
   </div>
 
-  <div class="sprint-hd">
-    <div class="sprint-tag">SPRINT 1 · WEEK 1</div>
-    <div class="sprint-title">语法精准度 + 短回答扩展</div>
-    <div class="sprint-sub">你的 FC 和 LR 已经很强（8分），瓶颈在 GRA（7）和 Pron（7）。本周重点：消灭语法小错误 + 短回答要展开</div>
-    <div class="prog-row"><div class="prog-bar"><div class="prog-fill" style="width:0%;"></div></div><div class="prog-text">0 / 7</div></div>
-  </div>
+  <div class="sprint-hd"><div class="sprint-tag">SPRINT 1 · WEEK 1</div><div class="sprint-title">你的流利度是 8 分水平，GRA 拖到了 6 — 本周逐个修复</div><div class="sprint-sub">每天攻克一类错误，用你自己的诊断原文练。周六用新话题检验</div><div class="prog-row"><div class="prog-bar"><div class="prog-fill" style="width:0%;"></div></div><div class="prog-text">0 / 7</div></div></div>
 
   <!-- Mon -->
-  <div class="day">
-    <div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周一 5/12</div></div><div class="day-right"><div class="day-count">看课 62min · 练习 2项</div><div class="day-arrow">▼</div></div></div>
-    <div class="day-body">
-      <div class="slabel si">输入 · 看课</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第1-4课 · 四维评分标准概览</div><div class="task-detail">你的 FC 和 LR 已经 8 分了，但看看考官到底怎么区分 7 和 8 — 你的 GRA 差在哪</div><div class="task-time">29 + 17 + 16 + 11 = 73 分钟（可加速看）</div></div></div>
-
-      <div class="slabel so">输出 · 练习</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">标注练习</div><div class="task-title">读你的诊断原文，找出所有语法错误</div><div class="task-detail">你的 GRA 被扣在 7 就是因为这些小错误。找到它们</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-1a')">开始做</div></div></div>
-
-      <div class="hw" id="hw-1a">
-        <div class="hw-topic">语法错误标注</div>
-        <div class="diag-orig"><div class="diag-orig-text">
-          <strong>Q2：</strong>Although it's difficult at the beginning, as time goes by, you listen more, read more, speak more, you will find that it's very interesting when you speak fluently like local people.<br><br>
-          <strong>Q4：</strong>...most of the work has disappeared. Even in the near future, maybe the major of foreign languages translation will be cancelled... you read an original novel written by other language, you use translated tools to help you translate to your familiar language, can you feel the charming and emotions which the author wants to express?... Further more, you can't immerse yourself completely within the beauty of the foreign language, like Chinese Poem.
-        </div></div>
-        <div class="hw-label">你能找到几处语法/用词错误？每处写出来，试着改正</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-submit"><button class="btn-submit">提交</button></div>
-      </div>
-
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语热身</div><div class="task-title">Q1 和 Q3 你的回答太短了 — 各扩展到 4 句以上</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-1b')">开始做</div></div></div>
-
-      <div class="hw" id="hw-1b">
-        <div class="hw-topic">短回答扩展</div>
-        <div class="diag-orig"><div class="diag-orig-text">
-          <strong>Q1 原文：</strong>I speak Chinese in my daily life, but sometimes I speak English as my second language.<br>
-          <strong>Q3 原文：</strong>No, I don't. But I am learning Japanese with Duolingo recently.
-        </div></div>
-        <div class="hw-q"><strong>Q1.</strong> What language do you speak?</div>
-        <div class="hw-label">你的新版本（至少 4 句，展开说说每种语言在你生活里的角色）</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q3.</strong> Do you speak other languages?</div>
-        <div class="hw-label">你的新版本（至少 4 句，说说为什么学日语、学到什么程度了）</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-note guide">你的 Q4 回答得非常好 — 有观点、有例子、有感受。把同样的深度带到 Q1 和 Q3。</div>
-        <div class="hw-submit"><button class="btn-submit">提交作业</button></div>
-      </div>
-    </div>
-  </div>
+  <div class="day"><div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周一 5/12</div></div><div class="day-right"><div class="day-count">看课 73min · 练习 2项</div><div class="day-arrow">▼</div></div></div><div class="day-body">
+    <div class="slabel si">输入 · 看课</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第1-4课 · 四维评分标准概览</div><div class="task-detail">重点看第4课 GRA — 考官怎么区分 6 和 7 和 8</div><div class="task-time">73 分钟（可加速，第4课精看）</div></div></div>
+    <div class="slabel so">输出 · 练习</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">介词找错<span class="tk">今日重点</span></div><div class="task-title">在你的诊断原文里找出所有介词错误</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-1a')">开始做</div></div></div>
+    <div class="hw" id="hw-1a"><div class="hw-topic">介词错误搜索</div><div class="diag-orig"><div class="diag-orig-text"><b>Q4 City:</b> <b>In one hand</b>, When I came here... <b>In a summary</b>, it was changed...<br><br><b>Q4 Lang:</b> ...you can't immerse yourself completely <b>within</b> the beauty...<br><br><b>Q2 City:</b> a city that you would like to stay</div></div><div class="hw-label">每处写出正确的介词，并解释为什么原来的不对</div><textarea class="hw-input" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交</button></div></div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Q1 Language 重写 · 你只说了 1 句话，展开说说</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-1b')">开始做</div></div></div>
+    <div class="hw" id="hw-1b"><div class="hw-topic">Q1 Language 重写</div><div class="diag-orig"><div class="diag-orig-text">I speak Chinese in my daily life, but sometimes I speak English as my second language.</div></div><div class="hw-q"><b>Q1.</b> What language do you speak?</div><div class="hw-label">重写（至少4句。中文对你意味着什么？英文呢？什么场景用哪个？）</div><textarea class="hw-input essay" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交作业</button></div></div>
+  </div></div>
 
   <!-- Tue -->
-  <div class="day">
-    <div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周二 5/13</div></div><div class="day-right"><div class="day-count">看课 49min · 练习 2项</div><div class="day-arrow">▼</div></div></div>
-    <div class="day-body">
-      <div class="slabel si">输入 · 看课</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第5课 ·「垫话」+ 第6课 ·「逻辑衔接词」</div><div class="task-detail">你已经自然地在用一些（"but""although"），看看还有什么工具可以加进来</div><div class="task-time">24 + 25 = 49 分钟</div></div></div>
-
-      <div class="slabel so">输出 · 练习</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">改错练习</div><div class="task-title">修正你 Q2 里的语法问题，不改意思只改结构</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-2a')">开始做</div></div></div>
-
-      <div class="hw" id="hw-2a">
-        <div class="hw-topic">Q2 语法修正</div>
-        <div class="diag-orig"><div class="diag-orig-text">
-          <strong>Q2 原文：</strong>No, I don't think so. Although it's difficult at the beginning, as time goes by, you listen more, read more, speak more, you will find that it's very interesting when you speak fluently like local people.
-        </div></div>
-        <div class="hw-label">这段话里有几处可以改得更准确。试着重写，保持意思不变但语法更精准</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-note guide">提示：看看 "you listen more, read more, speak more, you will find" 这个句子 — 两个主句用逗号连在一起了。还有 "like local people" — 这里少了什么？</div>
-        <div class="hw-submit"><button class="btn-submit">提交</button></div>
-      </div>
-
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Part 1 · 新话题 Weather Q1-Q4</div><div class="task-detail">新话题，自由发挥。注意 GRA 准确性 — 写完检查一遍每个句子的主谓是否一致</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-2b')">开始做</div></div></div>
-
-      <div class="hw" id="hw-2b">
-        <div class="hw-topic">Part 1 · Weather</div>
-        <div class="hw-q"><strong>Q1.</strong> What's the weather like in your city?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q2.</strong> Do you prefer hot or cold weather?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q3.</strong> Does weather affect your mood?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q4.</strong> What do you usually do on rainy days?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-note req">写完后逐句检查：每个句子的主语和动词是否匹配？时态是否一致？冠词有没有漏？</div>
-        <div class="hw-submit"><button class="btn-submit">提交作业</button></div>
-      </div>
-    </div>
-  </div>
+  <div class="day"><div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周二 5/13</div></div><div class="day-right"><div class="day-count">看课 49min · 练习 2项</div><div class="day-arrow">▼</div></div></div><div class="day-body">
+    <div class="slabel si">输入 · 看课</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第5-6课 ·「垫话」+「逻辑衔接词」</div><div class="task-time">24 + 25 = 49 分钟</div></div></div>
+    <div class="slabel so">输出 · 练习</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">动词辨析<span class="tk">今日重点</span></div><div class="task-title">"doesn't like" vs "isn't like" — 你用错了</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-2a')">开始做</div></div></div>
+    <div class="hw" id="hw-2a"><div class="hw-topic">like 的两种用法</div><div class="diag-orig"><div class="diag-orig-text"><b>Q2 City:</b> Chengdu <b>doesn't like</b> any other cities, it makes you feel peaceful and friendly.</div></div><div class="hw-label">"doesn't like" 是什么意思？你想表达的是什么？怎么改？</div><textarea class="hw-input" placeholder=""></textarea><div class="hw-label">用 like 的两种用法（动词 vs 介词）各造一句话</div><textarea class="hw-input" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交</button></div></div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Q2 City 重写 · Do you like this city?</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-2b')">开始做</div></div></div>
+    <div class="hw" id="hw-2b"><div class="hw-topic">Q2 City 重写</div><div class="diag-orig"><div class="diag-orig-text">yes, I like it. As we all know, the slogan of Chengdu: Chengdu is a city that you would like to stay once you have been here. Chengdu doesn't like any other cities, it makes you feel peaceful and friendly. You can see many tea shops everywhere.</div></div><div class="hw-q"><b>Q2.</b> Do you like this city? Why?</div><div class="hw-label">重写（修正 "doesn't like" + "like to stay" 缺介词 + 展开说说茶馆为什么让你喜欢成都）</div><textarea class="hw-input essay" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交作业</button></div></div>
+  </div></div>
 
   <!-- Wed -->
-  <div class="day">
-    <div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周三 5/14</div></div><div class="day-right"><div class="day-count">看课 53min · 练习 2项</div><div class="day-arrow">▼</div></div></div>
-    <div class="day-body">
-      <div class="slabel si">输入 · 看课</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第7课 ·「节点突出词」<span class="tk">重点</span></div><div class="task-detail">你的 Q4 已经很有层次了，学学怎么用 discourse markers 让层次更清晰</div><div class="task-time">53 分钟</div></div></div>
-
-      <div class="slabel so">输出 · 练习</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">改错练习</div><div class="task-title">修正你 Q4 里的语法和用词问题</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-3a')">开始做</div></div></div>
-
-      <div class="hw" id="hw-3a">
-        <div class="hw-topic">Q4 语法与用词修正</div>
-        <div class="diag-orig"><div class="diag-orig-text">
-          <strong>Q4 原文（节选）：</strong>...maybe the major of foreign languages translation will be cancelled, but I still think it's very significant to learn languages by ourselves. Let's imagine that, you read an original novel written by other language, you use translated tools to help you translate to your familiar language, can you feel the charming and emotions which the author wants to express?... Further more, you can't immerse yourself completely within the beauty of the foreign language, like Chinese Poem.
-        </div></div>
-        <div class="hw-label">这段想法非常好，但有几处用词不够准确。试着改正（保持你的原意）</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-note guide">
-          几个线索：<br>
-          · "the charming and emotions" — charming 是形容词，这里需要名词<br>
-          · "translated tools" — 是工具翻译过的，还是翻译用的工具？<br>
-          · "written by other language" — 少了什么？<br>
-          · "Further more" — 一个词还是两个词？<br>
-          · "within the beauty" — within 还是 in？
-        </div>
-        <div class="hw-submit"><button class="btn-submit">提交</button></div>
-      </div>
-
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">用节点突出词重写你的 Q4 — 让层次更清晰</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-3b')">开始做</div></div></div>
-
-      <div class="hw" id="hw-3b">
-        <div class="hw-topic">Q4 重写 · 加入节点突出词</div>
-        <div class="hw-q"><strong>Q4.</strong> Do you think it's important to learn languages?</div>
-        <div class="hw-label">你的新版本（保持原来的好想法，但用上今天学的节点突出词让结构更清晰，同时修正昨天找到的语法错误）</div>
-        <textarea class="hw-input essay" placeholder=""></textarea>
-        <div class="hw-submit"><button class="btn-submit">提交作业</button></div>
-      </div>
-    </div>
-  </div>
+  <div class="day"><div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周三 5/14</div></div><div class="day-right"><div class="day-count">看课 53min · 练习 2项</div><div class="day-arrow">▼</div></div></div><div class="day-body">
+    <div class="slabel si">输入 · 看课</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第7课 ·「节点突出词」<span class="tk">重点</span></div><div class="task-time">53 分钟</div></div></div>
+    <div class="slabel so">输出 · 练习</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">长句拆分<span class="tk">今日重点</span></div><div class="task-title">你的 Q4 City 有一句话塞了太多信息 — 拆成 2-3 句</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-3a')">开始做</div></div></div>
+    <div class="hw" id="hw-3a"><div class="hw-topic">长句拆分</div><div class="diag-orig"><div class="diag-orig-text"><b>Q4 City:</b> "according to the planning of the city, the government builds many parks around the third-ring road, <b>which many citizens can ride on the road as they are in their spare time and can enjoy the beautiful scene.</b>"</div></div><div class="hw-label">这句话想表达什么？用 2-3 个短句重写</div><textarea class="hw-input" placeholder=""></textarea><div class="hw-note guide">一个 which 从句只做一件事。你的 which 后面塞了"骑车""空闲时间""看风景"三件事 — 拆开。</div><div class="hw-submit"><button class="btn-submit">提交</button></div></div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Q4 City 重写 · Are there big changes?</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-3b')">开始做</div></div></div>
+    <div class="hw" id="hw-3b"><div class="hw-topic">Q4 City 重写</div><div class="diag-orig"><div class="diag-orig-text">yes, there are. In one hand, When I came here 20 years ago, I only spent 3 yuan buying a bowl of DanDan noodles. However, it costs 15 yuan, which is 5 times higher than before. You can't believe that it's so expensive nowadays. Although the living cost gets higher and higher, people in Chengdu still enjoy the life here without any anxiety. On the other hand, according to the planning of the city, the government builds many parks around the third-ring road, which many citizens can ride on the road as they are in their spare time and can enjoy the beautiful scene. Compared to the past, it is much better. In the past, the infrastructure in the city was very poor. In a summary, it was changed so much that I can't name more.</div></div><div class="hw-q"><b>Q4.</b> Are there big changes in this city?</div><div class="hw-label">重写（你的担担面涨价故事很好！修正：In one hand / In a summary / it was changed / 长句拆开）</div><textarea class="hw-input essay" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交作业</button></div></div>
+  </div></div>
 
   <!-- Thu -->
-  <div class="day">
-    <div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周四 5/15</div></div><div class="day-right"><div class="day-count">看课 51min · 练习 2项</div><div class="day-arrow">▼</div></div></div>
-    <div class="day-body">
-      <div class="slabel si">输入 · 看课</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第8-9课 ·「灵活又准确」<span class="tk">重点</span></div><div class="task-detail">你的 LR 已经 8 了，看看还有没有可以更精准的地方</div><div class="task-time">17 + 34 = 51 分钟</div></div></div>
-
-      <div class="slabel so">输出 · 练习</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">词汇精准度练习</div><div class="task-title">你的诊断里有几处用词"差一点" — 找出来换成更准确的</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-4a')">开始做</div></div></div>
-
-      <div class="hw" id="hw-4a">
-        <div class="hw-topic">用词精准度</div>
-        <div class="diag-orig"><div class="diag-orig-text">
-          以下表达可以更精准：<br>
-          ① "very interesting"（Q2）<br>
-          ② "very significant"（Q4）<br>
-          ③ "very important"（Q4 结尾）<br>
-          ④ "the charming and emotions"（Q4）<br>
-          ⑤ "translated tools"（Q4）<br>
-          ⑥ "your familiar language"（Q4）
-        </div></div>
-        <div class="hw-label">每个写一个更精准的替换</div>
-        <textarea class="hw-input" placeholder="① very interesting → &#10;② very significant → &#10;③ very important → &#10;④ the charming and emotions → &#10;⑤ translated tools → &#10;⑥ your familiar language → "></textarea>
-        <div class="hw-submit"><button class="btn-submit">提交</button></div>
-      </div>
-
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Part 1 · 新话题 Reading（4 题）</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-4b')">开始做</div></div></div>
-
-      <div class="hw" id="hw-4b">
-        <div class="hw-topic">Part 1 · Reading</div>
-        <div class="hw-q"><strong>Q1.</strong> Do you like reading?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q2.</strong> What kind of books do you enjoy?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q3.</strong> Do you prefer e-books or paper books?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q4.</strong> Did you read a lot when you were a child?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-note req">这个话题跟你 Q4 聊的"原版小说"直接相关。试试把那个想法自然地融进来。写完检查：有没有用 "very + 形容词"？能不能换掉？</div>
-        <div class="hw-submit"><button class="btn-submit">提交作业</button></div>
-      </div>
-    </div>
-  </div>
+  <div class="day"><div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周四 5/15</div></div><div class="day-right"><div class="day-count">看课 51min · 练习 2项</div><div class="day-arrow">▼</div></div></div><div class="day-body">
+    <div class="slabel si">输入 · 看课</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第8-9课 ·「灵活又准确」<span class="tk">重点</span></div><div class="task-time">17 + 34 = 51 分钟</div></div></div>
+    <div class="slabel so">输出 · 练习</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">用词精准度<span class="tk">今日重点</span></div><div class="task-title">你的 Language Q4 里有几处用词"差一点"</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-4a')">开始做</div></div></div>
+    <div class="hw" id="hw-4a"><div class="hw-topic">用词精准度</div><div class="diag-orig"><div class="diag-orig-text">① "the <b>charming</b> and emotions" — charming 是形容词，这里需要名词<br>② "<b>translated tools</b>" — 是工具被翻译过了，还是翻译用的工具？<br>③ "written by <b>other language</b>" — 少了什么？<br>④ "<b>Further more</b>" — 一个词还是两个词？<br>⑤ "very interesting" / "very significant" / "very important" — 3个very</div></div><div class="hw-label">每个写出正确版本</div><textarea class="hw-input" placeholder="① charming → &#10;② translated tools → &#10;③ written by other language → &#10;④ Further more → &#10;⑤ 3个very分别换成 → "></textarea><div class="hw-submit"><button class="btn-submit">提交</button></div></div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Q4 Language 重写 · Do you think it's important to learn languages?</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-4b')">开始做</div></div></div>
+    <div class="hw" id="hw-4b"><div class="hw-topic">Q4 Language 重写</div><div class="diag-orig"><div class="diag-orig-text">Yes, absolutely. I think it's important to learn languages. Nowadays, with the development of AI technology, most of the work has disappeared. Even in the near future, maybe the major of foreign languages translation will be cancelled, but I still think it's very significant to learn languages by ourselves. Let's imagine that, you read an original novel written by other language, you use translated tools to help you translate to your familiar language, can you feel the charming and emotions which the author wants to express? Or maybe it's translated wrongly, but you don't know as you don't learn it. Further more, you can't immerse yourself completely within the beauty of the foreign language, like Chinese Poem. In a word, I love to learn a new language and definitely think it's very important to learn languages.</div></div><div class="hw-q"><b>Q4.</b> Do you think it's important to learn languages?</div><div class="hw-label">重写（你的想法非常好 — AI翻译 vs 原版小说 vs 中国诗词。保持想法，修正用词和语法）</div><textarea class="hw-input essay" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交作业</button></div></div>
+  </div></div>
 
   <!-- Fri -->
-  <div class="day">
-    <div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周五 5/16</div></div><div class="day-right"><div class="day-count">看课 78min · 练习 2项</div><div class="day-arrow">▼</div></div></div>
-    <div class="day-body">
-      <div class="slabel si">输入 · 看课</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第10-13课 ·「熊猫词」「习语」「学术范儿」「词串」</div><div class="task-detail">你的 LR 已经 8 分，这些课帮你巩固和发现新的表达工具</div><div class="task-time">8 + 27 + 43 + 15 = 93 分钟（选看，可加速）</div></div></div>
-
-      <div class="slabel so">输出 · 练习</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">写作体系课 第1课 · 写作四项评分标准</div><div class="task-time">78 分钟（可分两天看）</div></div></div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Part 1 · Technology（4 题）</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-5b')">开始做</div></div></div>
-
-      <div class="hw" id="hw-5b">
-        <div class="hw-topic">Part 1 · Technology</div>
-        <div class="hw-q"><strong>Q1.</strong> Do you often use technology in your daily life?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q2.</strong> What technology do you think has changed people's lives the most?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q3.</strong> Do you think AI will replace human translators?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-q" style="margin-top:12px;"><strong>Q4.</strong> Is there any technology you find difficult to use?</div>
-        <textarea class="hw-input" placeholder=""></textarea>
-        <div class="hw-note guide">Q3 跟你诊断时聊的 AI 翻译话题直接相关。你上次的观点很有深度 — 这次看能不能说得更精炼、语法更准确。</div>
-        <div class="hw-submit"><button class="btn-submit">提交作业</button></div>
-      </div>
-    </div>
-  </div>
+  <div class="day"><div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周五 5/16</div></div><div class="day-right"><div class="day-count">看课 78min · 练习 2项</div><div class="day-arrow">▼</div></div></div><div class="day-body">
+    <div class="slabel si">输入 · 看课</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">写作体系课 第1课 · 写作四项评分标准</div><div class="task-time">78 分钟</div></div></div>
+    <div class="slabel so">输出 · 练习</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">时态改错<span class="tk">今日重点</span></div><div class="task-title">被动语态 vs 现在完成时 — 你搞混了</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-5a')">开始做</div></div></div>
+    <div class="hw" id="hw-5a"><div class="hw-topic">时态辨析</div><div class="diag-orig"><div class="diag-orig-text"><b>原文:</b> "it <b>was changed</b> so much that I can't name more"<br><br>"was changed" 是被动语态（被谁改了？）。你想说的是"成都变化了很多" — 应该用什么时态？</div></div><div class="hw-label">改正这句话，解释为什么用现在完成时</div><textarea class="hw-input" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交</button></div></div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Q3 Language 扩展 · 你在用 Duolingo 学日语 — 展开说说</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-5b')">开始做</div></div></div>
+    <div class="hw" id="hw-5b"><div class="hw-topic">Q3 Language 扩展</div><div class="diag-orig"><div class="diag-orig-text">No, I don't. But I am learning Japanese with Duolingo recently.</div></div><div class="hw-q"><b>Q3.</b> Do you speak other languages?</div><div class="hw-label">重写（为什么选日语？学到什么程度了？有什么感受？至少4句）</div><textarea class="hw-input essay" placeholder=""></textarea><div class="hw-submit"><button class="btn-submit">提交作业</button></div></div>
+  </div></div>
 
   <!-- Sat -->
-  <div class="day">
-    <div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周六 5/17</div></div><div class="day-right"><div class="day-count">看课 81min · 练习 2项</div><div class="day-arrow">▼</div></div></div>
-    <div class="day-body">
-      <div class="slabel si">输入 · 看课</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">写作体系课 第2-4课 · TEEL + 审题</div><div class="task-time">39 + 24 + 18 = 81 分钟</div></div></div>
-
-      <div class="slabel so">输出 · 练习</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-a">TEEL 拆解</div><div class="task-title">剑桥 20 Test 1 大作文范文 — 拆解一段</div></div><div class="task-act"><div class="btn btn-go" onclick="tg('hw-6a')">开始做</div></div></div>
-
-      <div class="hw" id="hw-6a">
-        <div class="hw-topic">TEEL 拆解</div>
-        <div class="ag">
-          <div class="ac"><div class="ac-label">T · 主题句</div><textarea placeholder=""></textarea></div>
-          <div class="ac"><div class="ac-label">E · 解释</div><textarea placeholder=""></textarea></div>
-          <div class="ac"><div class="ac-label">E · 举例</div><textarea placeholder=""></textarea></div>
-          <div class="ac"><div class="ac-label">L · 收尾</div><textarea placeholder=""></textarea></div>
-        </div>
-        <div class="hw-submit"><button class="btn-submit">提交</button></div>
-      </div>
-
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-lr">听力 & 阅读</div><div class="task-title">剑桥 18 · 听力 1 套 + 阅读 1 套</div></div></div>
-    </div>
-  </div>
+  <div class="day"><div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周六 5/17</div></div><div class="day-right"><div class="day-count">看课 100min · 练习 2项</div><div class="day-arrow">▼</div></div></div><div class="day-body">
+    <div class="slabel si">输入 · 看课</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第15-18课 · GRA 概览 + 复杂句 + 复杂结构 + 准确度<span class="tk">重点</span></div><div class="task-detail">GRA 从 6 到 8 的核心课</div><div class="task-time">15 + 25 + 33 + 27 = 100 分钟（选重点看）</div></div></div>
+    <div class="slabel so">输出 · 练习</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-s">口语作业</div><div class="task-title">Part 1 新话题 · Food（4题）</div><div class="task-detail">全新题目。你聊了担担面涨价 — 你跟食物有故事</div></div><div class="task-act"><div class="btn-go" onclick="tg('hw-6a')">开始做</div></div></div>
+    <div class="hw" id="hw-6a"><div class="hw-topic">Part 1 · Food</div>
+      <div class="hw-q"><b>Q1.</b> What kind of food do you like?</div><textarea class="hw-input" placeholder=""></textarea>
+      <div class="hw-q" style="margin-top:12px;"><b>Q2.</b> Can you cook? What do you usually cook?</div><textarea class="hw-input" placeholder=""></textarea>
+      <div class="hw-q" style="margin-top:12px;"><b>Q3.</b> Has the food in your city changed over the years?</div><textarea class="hw-input" placeholder=""></textarea>
+      <div class="hw-q" style="margin-top:12px;"><b>Q4.</b> Do you think food culture is important?</div><textarea class="hw-input" placeholder=""></textarea>
+      <div class="hw-note req">写完后逐句检查：<br>· 介词对吗？<br>· like 用对了吗？<br>· 长句有没有超过2个which？拆开<br>· 时态一致吗？主谓一致吗？</div>
+      <div class="hw-submit"><button class="btn-submit">提交作业</button></div></div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-lr">听力 & 阅读</div><div class="task-title">剑桥 18 · 听力 1 套 + 阅读 1 套</div></div></div>
+  </div></div>
 
   <!-- Sun -->
-  <div class="day">
-    <div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周日 5/18</div></div><div class="day-right"><div class="badge badge-rest">弹性日</div><div class="day-arrow">▼</div></div></div>
-    <div class="day-body">
-      <div class="slabel si">输入 · 看课</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第14-18课 ·「转述」+ GRA 概览 + 复杂句 + 复杂结构 + 准确度</div><div class="task-detail">GRA 是你从 7.5 到 8.0 的关键。这几课重点看</div><div class="task-time">18 + 15 + 25 + 33 + 27 = 118 分钟（选看重点）</div></div></div>
-      <div class="slabel so">输出 · 练习</div>
-      <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-r">补欠债 / 回顾</div><div class="task-title">补完本周未做的任务，回看所有提交作业的批改结果</div></div></div>
-    </div>
-  </div>
+  <div class="day"><div class="day-hd" onclick="td(this)"><div class="day-left"><div class="day-dot"></div><div class="day-date">周日 5/18</div></div><div class="day-right"><div class="badge-rest">弹性日</div><div class="day-arrow">▼</div></div></div><div class="day-body">
+    <div class="slabel si">输入 · 看课</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-w">看课</div><div class="task-title">口语体系课 第10-14课 · 熊猫词 + 习语 + 学术范儿 + 词串 + 转述</div><div class="task-detail">LR 从 7 冲 8</div><div class="task-time">选看，共 111 分钟</div></div></div>
+    <div class="slabel so">输出 · 练习</div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-r">回顾</div><div class="task-title">对比这周所有重写 vs 诊断原文</div></div></div>
+    <div class="task"><div class="task-ck"><input type="checkbox"></div><div class="task-body"><div class="tt tt-r">补欠债</div><div class="task-title">补完本周未完成的任务</div></div></div>
+  </div></div>
 
-  <div class="week-summary"><div class="ws-title">第一周统计</div><div class="ws-grid"><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">完成率</div></div><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">口语均分</div></div><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">GRA 变化</div></div><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">"very" 次数</div></div></div></div>
-
+  <div class="week-summary"><div class="ws-title">第一周统计</div><div class="ws-grid"><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">完成率</div></div><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">GRA 变化</div></div><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">介词错误</div></div><div class="ws-card"><div class="ws-num">—</div><div class="ws-label">长句拆分</div></div></div></div>
 </div>
 
-<!-- Export bar -->
-<div style="position:fixed;bottom:0;left:0;right:0;background:var(--teal-dk);padding:10px 24px;display:flex;justify-content:center;gap:12px;z-index:200;">
-  <button onclick="exportAll()" style="font-family:inherit;font-size:12px;font-weight:700;padding:8px 20px;border-radius:6px;border:none;cursor:pointer;background:var(--gold);color:#fff;">导出所有答案（复制到剪贴板）</button>
-  <span id="export-msg" style="font-size:11px;color:rgba(255,255,255,.6);align-self:center;"></span>
-</div>
-
+<!-- Export -->
+<div style="position:fixed;bottom:0;left:0;right:0;background:var(--teal-dk);padding:10px 24px;display:flex;justify-content:center;gap:12px;z-index:200;"><button onclick="exportAll()" style="font-family:inherit;font-size:12px;font-weight:700;padding:8px 20px;border-radius:6px;border:none;cursor:pointer;background:var(--gold);color:#fff;">导出所有答案</button><span id="export-msg" style="font-size:11px;color:rgba(255,255,255,.6);align-self:center;"></span></div>
 <script>
 function td(h){h.closest('.day').classList.toggle('collapsed');}
 function tg(id){var e=document.getElementById(id);e.style.display=e.style.display==='none'||!e.style.display?'block':'none';}
-
-const SAVE_KEY='helen_sprint1';
-function saveAll(){const d={};document.querySelectorAll('.hw-input,.ac textarea').forEach((t,i)=>{if(t.value.trim())d['ta_'+i]=t.value;});document.querySelectorAll('.task-ck input').forEach((c,i)=>{if(c.checked)d['cb_'+i]=true;});localStorage.setItem(SAVE_KEY,JSON.stringify(d));}
-function loadAll(){const r=localStorage.getItem(SAVE_KEY);if(!r)return;try{const d=JSON.parse(r);document.querySelectorAll('.hw-input,.ac textarea').forEach((t,i)=>{if(d['ta_'+i])t.value=d['ta_'+i];});document.querySelectorAll('.task-ck input').forEach((c,i)=>{if(d['cb_'+i])c.checked=true;});}catch(e){}}
-document.addEventListener('input',e=>{if(e.target.matches('.hw-input,.ac textarea'))saveAll();});
+const SK='helen_sprint1_v3';
+function saveAll(){const d={};document.querySelectorAll('.hw-input').forEach((t,i)=>{if(t.value.trim())d['ta_'+i]=t.value;});document.querySelectorAll('.task-ck input').forEach((c,i)=>{if(c.checked)d['cb_'+i]=true;});localStorage.setItem(SK,JSON.stringify(d));}
+function loadAll(){const r=localStorage.getItem(SK);if(!r)return;try{const d=JSON.parse(r);document.querySelectorAll('.hw-input').forEach((t,i)=>{if(d['ta_'+i])t.value=d['ta_'+i];});document.querySelectorAll('.task-ck input').forEach((c,i)=>{if(d['cb_'+i])c.checked=true;});}catch(e){}}
+document.addEventListener('input',e=>{if(e.target.matches('.hw-input'))saveAll();});
 document.addEventListener('change',e=>{if(e.target.matches('.task-ck input'))saveAll();});
 loadAll();
 document.querySelectorAll('.btn-submit').forEach(b=>{b.addEventListener('click',function(){saveAll();this.textContent='已保存 ✓';this.style.background='#2e7d32';setTimeout(()=>{this.textContent='提交';this.style.background='';},2000);});});
-
-function exportAll(){
-  let o='Helen · Sprint 1 作业导出\n导出时间：'+new Date().toLocaleString()+'\n'+'═'.repeat(40)+'\n\n';
-  document.querySelectorAll('.day').forEach(day=>{const date=day.querySelector('.day-date')?.textContent||'';const boxes=day.querySelectorAll('.hw');let has=false;boxes.forEach(box=>{const topic=box.querySelector('.hw-topic')?.textContent||'';const inputs=box.querySelectorAll('.hw-input,.ac textarea');let bc='';inputs.forEach(input=>{if(input.value.trim()){const label=input.previousElementSibling;bc+=(label?.textContent||'')+'\n'+input.value.trim()+'\n\n';}});if(bc){if(!has){o+='【'+date.trim()+'】\n';has=true;}o+='--- '+topic+' ---\n'+bc;}});});
-  if(o.split('\n').length<=5){document.getElementById('export-msg').textContent='还没有填写任何答案';return;}
-  navigator.clipboard.writeText(o).then(()=>{document.getElementById('export-msg').textContent='已复制到剪贴板！';setTimeout(()=>{document.getElementById('export-msg').textContent='';},3000);});
-}
+function exportAll(){let o='Helen · Sprint 1 作业导出\n'+new Date().toLocaleString()+'\n'+'═'.repeat(40)+'\n\n';document.querySelectorAll('.day').forEach(day=>{const date=day.querySelector('.day-date')?.textContent||'';const boxes=day.querySelectorAll('.hw');let has=false;boxes.forEach(box=>{const topic=box.querySelector('.hw-topic')?.textContent||'';const inputs=box.querySelectorAll('.hw-input');let bc='';inputs.forEach(input=>{if(input.value.trim()){const label=input.previousElementSibling;bc+=(label?.textContent||'')+'\n'+input.value.trim()+'\n\n';}});if(bc){if(!has){o+='【'+date.trim()+'】\n';has=true;}o+='--- '+topic+' ---\n'+bc;}});});navigator.clipboard.writeText(o).then(()=>{document.getElementById('export-msg').textContent='已复制！';setTimeout(()=>{document.getElementById('export-msg').textContent='';},3000);});}
 </script>
 </body>
 </html>
